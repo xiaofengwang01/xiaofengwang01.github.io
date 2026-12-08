@@ -51,6 +51,7 @@ The first approach is **All-Gather + Reduce-Scatter**: an **All-Gather** first c
 <summary>Click to expand All-Gather visualization</summary>
 
 ![All-Gather communication](/assets/images/blog/moe-comm/all-gather.gif)
+*Source: [How To Scale Your Model — Sharded Matrices and How to Multiply Them (Google DeepMind)](https://jax-ml.github.io/scaling-book/sharding/)*
 
 </details>
 
@@ -58,6 +59,7 @@ The first approach is **All-Gather + Reduce-Scatter**: an **All-Gather** first c
 <summary>Click to expand Reduce-Scatter visualization</summary>
 
 ![Reduce-Scatter communication](/assets/images/blog/moe-comm/reduce-scatter.gif)
+*Source: [How To Scale Your Model — Sharded Matrices and How to Multiply Them (Google DeepMind)](https://jax-ml.github.io/scaling-book/sharding/)*
 
 </details>
 
@@ -70,6 +72,7 @@ The second approach is **All-to-All**: tokens from each rank are sent directly p
 <summary>Click to expand All-to-All visualization</summary>
 
 ![All-to-All communication](/assets/images/blog/moe-comm/all-to-all.gif)
+*Source: [How To Scale Your Model — Sharded Matrices and How to Multiply Them (Google DeepMind)](https://jax-ml.github.io/scaling-book/sharding/)*
 
 </details>
 
