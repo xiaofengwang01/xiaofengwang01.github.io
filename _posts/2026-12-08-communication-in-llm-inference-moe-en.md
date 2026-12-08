@@ -61,7 +61,10 @@ The first approach is **All-Gather + Reduce-Scatter**: an **All-Gather** first c
 
 </details>
 
-The second approach is **All-to-All**: tokens from each rank are dispatched directly point-to-point to the ranks holding their selected experts, computed locally, and then sent back to their originating ranks:
+The second approach is **All-to-All**: tokens from each rank are sent directly point-to-point to the ranks holding their selected experts, computed locally, and then returned to their originating ranks. In practice, these two communication phases are called **Dispatch** and **Combine**:
+
+- **Dispatch**: the first All-to-All **before** expert computation, which sends each token to the GPU(s) hosting its routed experts;
+- **Combine**: the second All-to-All **after** expert computation, which sends the computed expert outputs back to each token's originating rank and combines them with the router weights.
 
 <details markdown="1">
 <summary>Click to expand All-to-All visualization</summary>
@@ -78,6 +81,6 @@ Taking rank 0 as an example, during the All-Gather stage it sends its local toke
 
 ### All-to-All
 
-Assuming uniform routing across experts (including local experts), in the typical case where 1 selected expert is local and the remaining `topk - 1` experts reside on remote ranks, both the send volume and receive volume for rank 0 during Dispatch are `N × D × (topk - 1) × B`.
+Assuming uniform routing across experts (including local experts), in the typical case where 1 selected expert is local and the remaining `topk - 1` experts reside on remote ranks, both the send volume and receive volume for rank 0 during Dispatch are `N × D × (topk - 1) × B` (and similarly for the subsequent Combine stage).
 
 In summary, the trade-off between the two communication patterns comes down to the relationship between **`ep` and `topk`**: under large-scale Expert Parallelism (`ep >> topk`), All-Gather communication scales linearly with the number of ranks, whereas All-to-All is bounded by `topk` and incurs significantly less communication overhead.
