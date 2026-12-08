@@ -1,7 +1,7 @@
 ---
 layout: blog_post
 title: Parallelism Strategies and Communication Details for MoE in LLM Inference
-date: 2026-11-20 00:00:00 +0800
+date: 2026-12-08 10:00:00 +0800
 description: >-
   An overview of MoE memory footprints in 2026 open-source LLMs, NVIDIA NVLink
   interconnect specifications, and Expert Parallelism communication patterns
