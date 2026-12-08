@@ -6,7 +6,7 @@ description: >-
   An overview of MoE memory footprints in 2026 open-source LLMs, NVIDIA NVLink
   interconnect specifications, and Expert Parallelism communication patterns
   (All-Gather + Reduce-Scatter vs. All-to-All).
-tags: ["MoE", "LLM inference", "expert parallelism", "communication"]
+tags: ["MoE", "LLM inference", "expert parallelism", "communication", "all2all", "agrs"]
 ---
 
 ## Current Landscape of MoE in Large Language Models
